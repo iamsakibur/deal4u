@@ -1,0 +1,1 @@
+import "server-only";import {api} from "@/lib/api";import type {User} from "@/lib/types";export async function getCurrentUser():Promise<User|null>{try{return await api<User>("/api/v1/me",{},true)}catch{return null}}
