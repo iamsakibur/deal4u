@@ -1,9 +1,11 @@
+import { Container } from "@/components/ui/container";
+
 export default function Loading() {
   return (
-    <div className="container page">
-      <div className="loading-state" role="status" aria-live="polite">
+    <Container className="min-h-[60vh] py-11">
+      <div className="animate-pulse text-sm text-muted" role="status" aria-live="polite">
         Loading Deal4u…
       </div>
-    </div>
+    </Container>
   );
 }
