@@ -26,9 +26,10 @@ export default function ProductDetail({ params }: ProductDetailProps) {
 
 async function ProductDetails({ params }: ProductDetailProps) {
   const { slug } = await params;
-  let product: Product;
+  let product: Product | null;
   try {
     product = await getProduct(slug);
+    if (!product) notFound();
   } catch {
     notFound();
   }
