@@ -44,8 +44,11 @@ func start() error {
 		dsn:          os.Getenv("DATABASE_URL"),
 		cookieSecure: os.Getenv("AUTH_COOKIE_SECURE") == "true",
 	}
+	if port := os.Getenv("PORT"); port != "" {
+		cfg.addr = ":" + port // Vercel
+	}
 	if cfg.addr == "" {
-		cfg.addr = ":8080"
+		cfg.addr = ":8080" // local
 	}
 
 	baseURL := os.Getenv("SSLCOMMERZ_BASE_URL")
