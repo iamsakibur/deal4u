@@ -1,7 +1,8 @@
 "use server";
 
-import { api } from "@/lib/api";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { api } from "@/lib/api";
 import type { Order } from "@/lib/types";
 
 export type CheckoutState = {
@@ -42,7 +43,9 @@ export async function checkoutAction(
       ...submittedValues,
     };
   }
-  if (!items.length) return { error: "Your cart is empty.", ...submittedValues };
+  if (!Array.isArray(items) || !items.length) {
+    return { error: "Your cart is empty.", ...submittedValues };
+  }
 
   if (paymentMethod !== "cod" && paymentMethod !== "online") {
     return { error: "Choose a valid payment method.", ...submittedValues };
@@ -78,6 +81,8 @@ export async function checkoutAction(
       ...submittedValues,
     };
   }
+
+  updateTag("products");
 
   if (paymentMethod === "cod") redirect(`/checkout/success?order=${order.id}`);
 

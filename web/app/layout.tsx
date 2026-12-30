@@ -20,6 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html
+      data-scroll-behavior="smooth"
       lang="en"
       className="min-w-[320px] scroll-smooth [scroll-padding-top:88px]"
     >
